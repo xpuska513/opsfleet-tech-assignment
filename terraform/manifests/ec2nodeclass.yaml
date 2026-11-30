@@ -1,0 +1,18 @@
+apiVersion: karpenter.k8s.aws/v1
+kind: EC2NodeClass
+metadata:
+  name: default
+spec:
+  role: ${node_role}
+  # Bottlerocket: minimal, immutable OS built for containers. The alias resolves
+  # the right AMI per architecture, so one class serves x86 and Graviton.
+  # @latest rolls nodes when a new AMI ships; pin a version (bottlerocket@v1.x.y)
+  # in production to control when that happens.
+  amiSelectorTerms:
+    - alias: bottlerocket@latest
+  subnetSelectorTerms:
+    - tags:
+        karpenter.sh/discovery: ${cluster_name}
+  securityGroupSelectorTerms:
+    - tags:
+        karpenter.sh/discovery: ${cluster_name}

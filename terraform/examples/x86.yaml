@@ -1,0 +1,24 @@
+# Runs on x86 (Intel/AMD) nodes. Karpenter launches one if none fits.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-x86
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello-x86
+  template:
+    metadata:
+      labels:
+        app: hello-x86
+    spec:
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      containers:
+        - name: nginx
+          image: public.ecr.aws/nginx/nginx:stable # multi-arch image
+          resources:
+            requests:
+              cpu: 500m
+              memory: 256Mi

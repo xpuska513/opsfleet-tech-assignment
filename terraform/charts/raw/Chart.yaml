@@ -1,0 +1,4 @@
+apiVersion: v2
+name: raw
+description: Applies the plain Kubernetes manifests passed in .Values.manifests, as-is.
+version: 1.0.0

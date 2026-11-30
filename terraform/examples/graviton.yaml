@@ -1,0 +1,24 @@
+# Runs on Graviton (arm64) nodes. Karpenter launches one if none fits.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-graviton
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello-graviton
+  template:
+    metadata:
+      labels:
+        app: hello-graviton
+    spec:
+      nodeSelector:
+        kubernetes.io/arch: arm64
+      containers:
+        - name: nginx
+          image: public.ecr.aws/nginx/nginx:stable # multi-arch image
+          resources:
+            requests:
+              cpu: 500m
+              memory: 256Mi
